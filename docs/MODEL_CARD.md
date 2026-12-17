@@ -1,0 +1,8 @@
+# Modèle de génération v2
+U-Net de 605 057 paramètres entraîné de zéro sur 20 000 vignettes. Résolutions 28, 14, 7 puis 14 et 28. Blocs résiduels à 32, 64 et 128 canaux, GroupNorm à huit groupes, SiLU, modulation additive et multiplicative par le temps sinusoïdal et la classe, connexions latérales par concaténation. L’entrée et la sortie ont la forme N × 1 × 28 × 28.
+
+Le modèle prédit le bruit normal ajouté par un calendrier linéaire de 1 000 pas. AdamW au taux de 0,0002 minimise la MSE. Taille 64, dernier lot de 32, graine 42. La classe 10 remplace la vraie condition avec probabilité 0,1. La validation conditionnelle utilise les mêmes bruits à chaque époque. Le meilleur checkpoint est choisi par MSE de validation. Reprise au début de l’époque suivant la dernière époque terminée.
+
+DDPM utilise la variance postérieure. DDIM déterministe borne la prédiction propre dans [−1,1] avant recombinaison et conserve le bruit prédit. À guidage 1 la classe suffit. Les autres valeurs demandent une seconde prédiction avec classe nulle. Un guidage élevé peut faire apparaître des aplats et des contours multiples.
+
+Le CNN auxiliaire comporte deux convolutions et une représentation ReLU de dimension 64. Il est entraîné quatre époques sur les données réelles. Le FID adapté est une distance de Fréchet entre approximations gaussiennes dans cet espace. La distance au voisin réel de même catégorie mesure la proximité locale. La diversité est la moyenne des distances par paires à catégorie fixe. Le bruit peut accroître la diversité et les petits effectifs biaisent le FID. Le CNN peut reconnaître des formes peu réalistes. Les résultats dépendent du matériel, de la graine et des données retenues. Les poids de la version précédente sont incompatibles.

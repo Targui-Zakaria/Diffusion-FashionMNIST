@@ -33,7 +33,7 @@ def generate(category,method,steps,w,n,seed):
 
 def step_control(method):
     ddpm = method=='DDPM'
-    return gr.Slider(minimum=2,maximum=1000,value=1000 if ddpm else 50,
+    return gr.Slider(minimum=2,maximum=1000,value=1000 if ddpm else 25,
                      step=1,interactive=not ddpm,label='Pas de débruitage')
 
 
