@@ -1,0 +1,16 @@
+.venv*/
+*.log
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/
+*.pth
+*.pt
+*.tmp
+.env*
+*.pem
+*.key
+.gradio/
+checkpoints/*
+!checkpoints/.gitkeep
